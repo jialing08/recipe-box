@@ -1,4 +1,6 @@
 const STORAGE_KEY = 'recipeBoxRecipes';
+let selectedCategory = 'All';
+let searchKeyword = '';
 
 // Returns 4 sample recipes for the user's first visit.
 function getSampleRecipes() {
@@ -115,6 +117,51 @@ function renderRecipes(recipes) {
   }
 }
 
+// Filters recipes by the selected category and ingredient search keyword.
+function filterRecipes(recipes) {
+  const trimmedKeyword = searchKeyword.trim().toLowerCase();
+  return recipes.filter(function (recipe) {
+    const matchesCategory = selectedCategory === 'All' || recipe.category === selectedCategory;
+    const matchesIngredient = recipe.ingredients.toLowerCase().includes(trimmedKeyword);
+    return matchesCategory && matchesIngredient;
+  });
+}
+
+// Updates the displayed recipe list and empty-state message using current filters.
+function updateFilterDisplay() {
+  const recipes = loadRecipes();
+  const filteredRecipes = filterRecipes(recipes);
+  const emptyMessage = document.getElementById('emptyStateMessage');
+
+  renderRecipes(filteredRecipes);
+  if (filteredRecipes.length === 0) {
+    emptyMessage.textContent = 'No matching recipes found. Try another ingredient or category.';
+  } else {
+    emptyMessage.textContent = '';
+  }
+}
+
+// Updates the search keyword when the user types in the ingredient search box.
+function handleSearchInput(event) {
+  searchKeyword = event.target.value;
+  updateFilterDisplay();
+}
+
+// Updates the active category button and filters recipes when a category is clicked.
+function handleCategoryClick(event) {
+  const clickedButton = event.target.closest('.filter-btn');
+  if (!clickedButton) {
+    return;
+  }
+
+  selectedCategory = clickedButton.dataset.category;
+  const allButtons = document.querySelectorAll('.filter-btn');
+  for (const button of allButtons) {
+    button.classList.toggle('active', button === clickedButton);
+  }
+  updateFilterDisplay();
+}
+
 // Handles form submission to validate and save a new recipe.
 function handleFormSubmit(event) {
   event.preventDefault();
@@ -143,17 +190,22 @@ function handleFormSubmit(event) {
   const recipes = loadRecipes();
   recipes.unshift(newRecipe);
   saveRecipes(recipes);
-  renderRecipes(recipes);
+  updateFilterDisplay();
   document.getElementById('recipeForm').reset();
   showMessage(`Saved "${newRecipe.title}" to your Recipe Box!`, false);
 }
 
-// Starts the app by loading recipes and setting up the form listener.
+// Starts the app by loading recipes and setting up form and filter listeners.
 function initApp() {
-  const recipes = loadRecipes();
-  renderRecipes(recipes);
+  updateFilterDisplay();
   const recipeForm = document.getElementById('recipeForm');
   recipeForm.addEventListener('submit', handleFormSubmit);
+
+  const ingredientSearch = document.getElementById('ingredientSearch');
+  ingredientSearch.addEventListener('input', handleSearchInput);
+
+  const filterButtons = document.querySelector('.filter-buttons');
+  filterButtons.addEventListener('click', handleCategoryClick);
 }
 
 initApp();

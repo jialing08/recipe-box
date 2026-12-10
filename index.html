@@ -57,6 +57,24 @@
 
     <section class="recipes-section">
       <h2>Saved Recipes (<span id="recipeCount">0</span>)</h2>
+
+      <div class="filter-controls">
+        <div class="search-box">
+          <label for="ingredientSearch">Search by Ingredient</label>
+          <input type="text" id="ingredientSearch" placeholder="e.g. garlic, banana, honey">
+        </div>
+
+        <div class="filter-buttons" role="group" aria-label="Filter by category">
+          <button type="button" class="filter-btn active" data-category="All">All</button>
+          <button type="button" class="filter-btn" data-category="Breakfast">Breakfast</button>
+          <button type="button" class="filter-btn" data-category="Lunch">Lunch</button>
+          <button type="button" class="filter-btn" data-category="Dinner">Dinner</button>
+          <button type="button" class="filter-btn" data-category="Snacks">Snacks</button>
+          <button type="button" class="filter-btn" data-category="Drinks">Drinks</button>
+        </div>
+      </div>
+
+      <p id="emptyStateMessage" class="empty-state" aria-live="polite"></p>
       <div id="recipeList" class="recipe-list"></div>
     </section>
   </main>

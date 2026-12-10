@@ -150,6 +150,54 @@ textarea:focus {
   font-weight: 600;
 }
 
+.filter-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.search-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-btn {
+  background-color: #ffffff;
+  color: #2d2a26;
+  border: 1px solid #cfc7bc;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filter-btn:hover {
+  border-color: #d96b27;
+  color: #d96b27;
+}
+
+.filter-btn.active {
+  background-color: #d96b27;
+  color: #ffffff;
+  border-color: #d96b27;
+}
+
+.empty-state {
+  color: #5c554d;
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
 @media (max-width: 600px) {
   .form-row {
     grid-template-columns: 1fr;
