@@ -16,3 +16,14 @@ The log-prompt skill adds an entry after every task. Check each entry, then fill
 - Result: Worked
 - What I checked or changed myself: STUDENT TO FILL IN
 - Commit: STUDENT TO FILL IN
+
+
+## Entry 02 - 2026-12-10 22:07
+- Tool and model: Antigravity (Gemini 4 Hydrogen (Medium))
+- Goal: Build Feature 1 (Save a new recipe with 4 sample recipes on first load) from docs/SPEC.md.
+- Prompt (exact): "/plan Build feature 1 from @docs/SPEC.md" (followed by "Approved, build it.")
+- What the agent did: Created index.html, style.css, and script.js with a 5-field recipe form, input validation, on-page messages, localStorage persistence, and 4 starter sample recipes. Verified all checks in the browser and updated docs/TESTS.md.
+- Files changed: index.html, style.css, script.js, docs/TESTS.md, docs/PROMPT_LOG.md
+- Result: Worked
+- What I checked or changed myself: STUDENT TO FILL IN
+- Commit: STUDENT TO FILL IN

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recipe Box</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>Recipe Box</h1>
+    <p>Save and organize your favourite home-cooked recipes.</p>
+  </header>
+
+  <main class="container">
+    <section class="card form-section">
+      <h2>Add a New Recipe</h2>
+      <form id="recipeForm" novalidate>
+        <div class="form-group">
+          <label for="recipeTitle">Recipe Title</label>
+          <input type="text" id="recipeTitle" placeholder="e.g. Garlic Butter Pasta">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="recipeCategory">Category</label>
+            <select id="recipeCategory">
+              <option value="">-- Select category --</option>
+              <option value="Breakfast">Breakfast</option>
+              <option value="Lunch">Lunch</option>
+              <option value="Dinner">Dinner</option>
+              <option value="Snacks">Snacks</option>
+              <option value="Drinks">Drinks</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="cookingTime">Cooking Time (minutes)</label>
+            <input type="number" id="cookingTime" placeholder="e.g. 20">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="recipeIngredients">Ingredients</label>
+          <textarea id="recipeIngredients" rows="3" placeholder="e.g. 200g pasta, 2 tbsp butter, 3 cloves garlic"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="recipeSteps">Cooking Steps</label>
+          <textarea id="recipeSteps" rows="4" placeholder="e.g. 1. Boil pasta. 2. Melt butter and fry garlic. 3. Toss together."></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary">Save Recipe</button>
+        <p id="formMessage" class="message" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="recipes-section">
+      <h2>Saved Recipes (<span id="recipeCount">0</span>)</h2>
+      <div id="recipeList" class="recipe-list"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
